@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>コインレース</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <h1>COIN RACE</h1>
+      <p>コインを集めて、障害物をよけよう！</p>
+    </header>
+
+    <section class="game-frame">
+      <div class="hud">
+        <div class="hearts" id="hearts">♥ ♥ ♥</div>
+        <div>COIN <strong id="coinCount">0</strong></div>
+        <div>SCORE <strong id="score">0</strong></div>
+      </div>
+
+      <canvas id="gameCanvas" width="420" height="700" aria-label="レースゲーム画面"></canvas>
+
+      <div class="overlay" id="titleScreen">
+        <div class="panel">
+          <div class="logo-car">🏎️</div>
+          <h2>COIN RACE</h2>
+          <p>コインを集めてハイスコアを目指そう！</p>
+          <button id="startButton">GAME START</button>
+          <small>PC：矢印キー / WASD<br>スマホ：画面下のボタン</small>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="resultScreen">
+        <div class="panel">
+          <h2 id="resultTitle">GAME OVER</h2>
+          <p>今回のスコア</p>
+          <div class="result-score" id="finalScore">0</div>
+          <p>コイン：<strong id="finalCoins">0</strong> 枚</p>
+          <p>走行距離：<strong id="finalDistance">0</strong> m</p>
+          <button id="retryButton">もう一度遊ぶ</button>
+          <button class="secondary" id="titleButton">タイトルへ戻る</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="スマホ操作">
+      <div class="control-spacer"></div>
+      <button class="pad up" data-key="up" aria-label="上">▲</button>
+      <div class="horizontal">
+        <button class="pad" data-key="left" aria-label="左">◀</button>
+        <button class="pad" data-key="down" aria-label="下">▼</button>
+        <button class="pad" data-key="right" aria-label="右">▶</button>
+      </div>
+    </section>
+
+    <footer>PCはキーボード、スマートフォンはボタンで操作できます。</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
